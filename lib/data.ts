@@ -91,6 +91,14 @@ export const experiences: Experience[] = [
 
 export const featuredProjects: Project[] = [
   {
+    title: "HRIS — Multi-Tenant HR Platform",
+    description:
+      "Built from scratch as a multi-tenant HRIS SaaS currently powering 2 live clients. Features employee management, PH tax-compliant payroll (SSS, PhilHealth, Pag-IBIG, withholding), leave tracking, and automated biometric attendance via cloud vendor sync. Includes CSV/XLSX import templates for onboarding employees and punch logs, plus a superadmin layer for company provisioning.",
+    tags: ["Next.js", "TypeScript", "Prisma", "Multi-tenant", "Docker"],
+    role: "Fullstack",
+    link: "https://hris.leedalmogbel.com",
+  },
+  {
     title: "Singapore Airlines",
     description:
       "Enterprise-level airline website built with modern web technologies, delivering a seamless booking and travel experience for millions of users.",
@@ -104,7 +112,7 @@ export const featuredProjects: Project[] = [
       "Corporate and reservation platform for Hilton's Asia Pacific operations, handling hotel bookings and corporate content management.",
     tags: ["React", "Enterprise"],
     role: "Fullstack",
-    link: "https://www.singaporeair.com/welcome-to-world-class/en_UK/sg/"
+    link: "https://asiapac.hilton.com/"
   },
   {
     title: "SEAOIL Philippines",
@@ -139,6 +147,7 @@ export const featuredProjects: Project[] = [
 ];
 
 export const archiveProjects: ArchiveProject[] = [
+  { year: "2025", title: "HRIS", role: "Fullstack", tags: ["Next.js", "TypeScript", "Prisma", "Multi-tenant"], link: "https://hris.leedalmogbel.com" },
   { year: "2024", title: "Doshmate", role: "Fullstack", tags: ["Next.js", "Supabase"], link: "https://doshmate.leedalmogbel.com" },
   { year: "2022", title: "EIEV Web", role: "Fullstack", tags: ["Laravel", "Node.js", "React", "WordPress"], link: "https://website.eiev-app.ae/en" },
   { year: "2022", title: "EIEV Stables", role: "Fullstack", tags: ["Laravel", "Node.js", "React"], link: "https://registration.eiev-app.ae/login" },
