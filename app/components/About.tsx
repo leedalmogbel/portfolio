@@ -1,47 +1,39 @@
-import ScrollReveal from "./ScrollReveal";
+import Link from "next/link";
+import { profile } from "@/lib/portfolio";
 
 export default function About() {
   return (
-    <section id="about" className="scroll-mt-24 lg:scroll-mt-0">
-      <ScrollReveal>
-        <h3 className="sticky top-0 z-10 -mx-6 mb-8 bg-navy/75 px-6 py-5 text-xs font-semibold uppercase tracking-widest text-lightest-slate backdrop-blur lg:-mx-12 lg:px-12">
-          About
-        </h3>
-        <div className="space-y-4 text-base leading-relaxed text-slate">
-          <p>
-            I&apos;m a full-stack developer with more than seven years of experience building web applications that solve real-world problems. 
-            I&apos;’ve had the opportunity to contribute to projects for organizations such as{" "}
-            <span className="font-medium text-lightest-slate hover:text-green transition-colors">ABS-CBN</span>,{" "}
-            <span className="font-medium text-lightest-slate hover:text-green transition-colors">Globe Telecom</span>,{" "}
-            <span className="font-medium text-lightest-slate hover:text-green transition-colors">
-              Singapore Airlines,{" "}
-            </span>
-            <span className="font-medium text-lightest-slate hover:text-green transition-colors">Terumo</span>
-            , and{" "}
-            <span className="font-medium text-lightest-slate hover:text-green transition-colors">
-              Johnson &amp; Johnson
-            </span>{" "}
-            — from CRMs and e-commerce platforms to VOIP systems and
-            mobile application.
-          </p>
-          <p>
-            I work across the entire stack, building modern frontend interfaces with React and Next.js, 
-            and developing backend systems with Node.js and Laravel.
-            I also use tools like Docker and AWS to deploy and manage scalable applications. 
-            In addition to web platforms, I build mobile apps using React Native.
-          </p>
-          <p>
-            I enjoy turning complex requirements into reliable, 
-            user-focused software and building systems that help teams work more efficiently. 
-            As AI continues to shape the future of software development, 
-            I’m also actively exploring ways to learn and integrate AI tools and capabilities into modern applications.
-          </p>
+    <section id="about" className="hero section-anchor" aria-labelledby="hero-title">
+      <div className="hero-copy">
+        <p className="eyebrow hero-name"><span className="status-dot" /> {profile.name} <span className="eyebrow-divider">/</span> Philippines</p>
+        <h1 id="hero-title">Senior Software Engineer <span>&amp; Product Builder.</span></h1>
+        <p className="hero-intro">I build reliable software across the stack — from complex backend systems and enterprise applications to mobile experiences and independent products.</p>
+        <div className="hero-actions">
+          <a className="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
+          <Link className="button button-outline" href="/resume">View résumé <span className="arrow-up-right" aria-hidden="true" /></Link>
         </div>
-      </ScrollReveal>
+        <div className="hero-links">
+          <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <span className="arrow-up-right" aria-hidden="true" /></a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span className="arrow-up-right" aria-hidden="true" /></a>
+          <a href={`mailto:${profile.email}`}>Email <span className="arrow-up-right" aria-hidden="true" /></a>
+        </div>
+      </div>
+      <aside className="hero-panel" aria-label="Engineering focus">
+        <p className="eyebrow">Engineering focus</p>
+        <div className="focus-item">
+          <span className="focus-icon" aria-hidden="true">&lt;/&gt;</span>
+          <div><h2>Backend systems</h2><p>APIs, data models and integrations</p></div>
+        </div>
+        <div className="focus-item">
+          <span className="focus-icon" aria-hidden="true">=</span>
+          <div><h2>Enterprise applications</h2><p>Business workflows and cloud services</p></div>
+        </div>
+        <div className="focus-item">
+          <span className="focus-icon" aria-hidden="true">+</span>
+          <div><h2>Independent products</h2><p>Ideas, implementation and iteration</p></div>
+        </div>
+        <p className="hero-panel-footer">Building software professionally since <strong>2017</strong>.</p>
+      </aside>
     </section>
   );
 }
-
-
-
-

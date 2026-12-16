@@ -1,39 +1,28 @@
 import type { Metadata } from "next";
-import { Inter, Sora } from "next/font/google";
+import { profile } from "@/lib/portfolio";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const sora = Sora({
-  variable: "--font-sora",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Waleed Almogbel — Full Stack Developer",
-  description:
-    "Full Stack Developer with 10+ years of experience building web applications for companies like Singapore Airlines, Hilton, Globe Telecom, and ABS-CBN.",
-  openGraph: {
-    title: "Waleed Almogbel — Full Stack Developer",
-    description:
-      "Full Stack Developer with 10+ years of experience building web applications.",
-    type: "website",
+  metadataBase: new URL(profile.url),
+  title: {
+    default: `${profile.name} — ${profile.role}`,
+    template: `%s — ${profile.name}`,
   },
+  description: profile.description,
+  openGraph: {
+    title: `${profile.name} — ${profile.role}`,
+    description: profile.description,
+    siteName: profile.name,
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image"], },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={`${inter.variable} ${sora.variable} antialiased`}>
-        {children}
-      </body>
+    <html lang="en">
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

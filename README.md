@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Waleed Almogbel — Portfolio
 
-## Getting Started
+A Next.js App Router portfolio with selected engineering work, case studies, professional experience, an independent product studio, an archive and résumé.
 
-First, run the development server:
+## Local development
 
-```bash
+Use Node.js 20.9+ (the Docker image uses Node 20).
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verification
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+npm test
+npm run lint
+npm run build
+```
 
-## Learn More
+The dependency lockfile includes a same-major Next.js update and matching ESLint configuration. No new runtime dependency was added. The application uses system font stacks so builds do not need to fetch fonts from an external source.
 
-To learn more about Next.js, take a look at the following resources:
+## Update content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `lib/data.ts`: experience, featured work, project links and archive entries.
+- `lib/portfolio.ts`: profile, skill groups and case-study content.
+- `app/projects/[slug]/page.tsx`: renders case studies.
+- `app/globals.css`: responsive layout, design tokens and résumé print styles.
+- `app/opengraph-image.tsx`: generated social-sharing image.
+- `app/sitemap.ts` and `app/robots.ts`: discovery metadata.
+- `public/resume.pdf`: downloadable résumé. Regenerate with `npx tsx scripts/generate-resume.tsx` after confirming content and checking the exported PDF.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy
 
-## Deploy on Vercel
+The existing Dockerfile uses Next.js standalone output. Run the checks above and review the site at desktop and mobile sizes before deploying.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Content review before production
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Confirm the current status and links of HRIS, Doshmate, and mobile works in progress. External links are maintained in data and may change independently of this site.
+- Confirm employment dates and concurrent roles against the latest résumé, including the overlap in 2020–2022.
+- Confirm the current project contributions and approval to publish them. Prefer real screenshots, approved architecture diagrams, and verified outcomes for future case-study revisions.
+- Update the downloadable PDF if the résumé changes. No unpublished product or client material is included in the redesign.
+- Review dependency security updates separately before publishing.

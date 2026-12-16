@@ -2,7 +2,9 @@ import Link from "next/link";
 import DownloadButton from "./DownloadButton";
 
 export const metadata = {
-  title: "Resume — Waleed Almogbel",
+  title: "Résumé",
+  description: "Professional experience and skills of Waleed Almogbel.",
+  alternates: { canonical: "/resume" },
 };
 
 export default function ResumePage() {
@@ -40,8 +42,7 @@ export default function ResumePage() {
               Waleed Almogbel
             </h1>
             <p className="mt-2 text-base text-slate">
-              Full Stack Developer with 7+ years of experience building
-              reliable, scalable web &amp; mobile applications
+              Full Stack Developer building reliable web &amp; mobile applications since 2017
             </p>
           </div>
           <div className="shrink-0 space-y-1.5 text-sm text-slate-light sm:text-right">
