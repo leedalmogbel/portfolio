@@ -6,12 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --import tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.3.2",
     "framer-motion": "^12.35.0",
-    "next": "16.1.6",
+    "next": "16.5.2",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "tsx": "^4.21.0"
@@ -22,7 +23,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.1.6",
+    "eslint-config-next": "16.5.2",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

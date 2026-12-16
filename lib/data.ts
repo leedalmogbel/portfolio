@@ -7,6 +7,8 @@ export interface Experience {
 }
 
 export interface Project {
+  slug: string;
+  category: string;
   title: string;
   description: string;
   tags: string[];
@@ -24,7 +26,7 @@ export interface ArchiveProject {
 
 export const experiences: Experience[] = [
   {
-    period: "2025 — Present",
+    period: "Feb 2025 — Present",
     title: "Software Developer (Consultant)",
     company: "Rapid App Werks",
     description:
@@ -32,7 +34,7 @@ export const experiences: Experience[] = [
     tags: ["Mendix", "Enterprise", "API Integration", "Mobile Development", "Java", "JavaScript"],
   },
   {
-    period: "2024",
+    period: "Mar 2024 — Dec 2024",
     title: "Software Developer (Consultant)",
     company: "MacGyver Consulting",
     description:
@@ -40,7 +42,7 @@ export const experiences: Experience[] = [
     tags: ["React", "Node.js", "Laravel", "WordPress", "Figma", "React Native"],
   },
   {
-    period: "2023 — 2024",
+    period: "Nov 2023 — Mar 2024",
     title: "Software Developer",
     company: "Netfone VOIP Services (NZ)",
     description:
@@ -48,15 +50,15 @@ export const experiences: Experience[] = [
     tags: ["Laravel", "GraphQL", "Docker", "AWS", "Unit Testing"],
   },
   {
-    period: "2022 — 2023",
-    title: "Software Developer",
+    period: "Feb 2022 — Nov 2023",
+    title: "Web Developer",
     company: "Emirates International Endurance Village",
     description:
-      "Backend development for VOIP integration, CRM, and fuel system digitalization. Built and maintained services using Laravel, GraphQL, Docker, and AWS with comprehensive unit testing.",
+      "Developed event registration software, third-party API integrations, Arabian horse listings, internal tools and a cross-platform mobile application. Worked on the migration from MERN to Laravel and supported synchronization across web, mobile and kiosks.",
     tags: ["Laravel", "MySQL", "Node.js", "React", "React Native", "Flutter"],
   },
   {
-    period: "2020 — 2022",
+    period: "Jan 2020 — Jan 2022",
     title: "Senior Software Developer",
     company: "Decenternet",
     description:
@@ -64,7 +66,7 @@ export const experiences: Experience[] = [
     tags: ["Node.js", "React", "Express", "NoSQL", "Web3", "React Native"],
   },
   {
-    period: "2020 — 2022",
+    period: "Dec 2020 — Jan 2022",
     title: "Software Developer",
     company: "StarkDev Solutions / BlueRock Digital",
     description:
@@ -72,7 +74,7 @@ export const experiences: Experience[] = [
     tags: ["Shopify", "HubSpot", "Node.js", "Laravel", "E-commerce"],
   },
   {
-    period: "2019 — 2020",
+    period: "Oct 2019 — Nov 2020",
     title: "Senior Software Engineer",
     company: "Stratpoint",
     description:
@@ -80,7 +82,7 @@ export const experiences: Experience[] = [
     tags: ["React", "Node.js", "MySQL", "AWS S3", "Lambda", "Cognito", "CloudWatch"],
   },
   {
-    period: "2017 — 2019",
+    period: "Oct 2017 — Oct 2019",
     title: "Full Stack Developer",
     company: "Sterling Technologies (Openovate Labs)",
     description:
@@ -91,45 +93,57 @@ export const experiences: Experience[] = [
 
 export const featuredProjects: Project[] = [
   {
+    slug: "hris",
+    category: "Independent product · SaaS",
     title: "HRIS — Multi-Tenant HR Platform",
     description:
-      "Built from scratch as a multi-tenant HRIS SaaS currently powering 2 live clients. Features employee management, PH tax-compliant payroll (SSS, PhilHealth, Pag-IBIG, withholding), leave tracking, and automated biometric attendance via cloud vendor sync. Includes CSV/XLSX import templates for onboarding employees and punch logs, plus a superadmin layer for company provisioning.",
+      "Built a multi-tenant HRIS from scratch, combining employee management, Philippine payroll workflows, leave tracking, biometric attendance synchronization and company provisioning.",
     tags: ["Next.js", "TypeScript", "Prisma", "Multi-tenant", "Docker"],
     role: "Fullstack",
     link: "https://hris.leedalmogbel.com",
   },
   {
+    slug: "singapore-airlines",
+    category: "Enterprise · Travel",
     title: "Singapore Airlines",
     description:
-      "Enterprise-level airline website built with modern web technologies, delivering a seamless booking and travel experience for millions of users.",
+      "Contributed to a React-based enterprise airline website supporting booking and travel experiences.",
     tags: ["React", "Enterprise"],
     role: "Fullstack",
     link: "https://www.singaporeair.com/welcome-to-world-class/en_UK/sg/"
   },
   {
+    slug: "hilton",
+    category: "Enterprise · Hospitality",
     title: "Hilton Asia Pacific",
     description:
-      "Corporate and reservation platform for Hilton's Asia Pacific operations, handling hotel bookings and corporate content management.",
+      "Contributed to a React-based corporate and reservation platform for Hilton Asia Pacific.",
     tags: ["React", "Enterprise"],
     role: "Fullstack",
     link: "https://asiapac.hilton.com/"
   },
   {
+    slug: "seaoil",
+    category: "Enterprise · Corporate web",
     title: "SEAOIL Philippines",
     description:
-      "Large-scale corporate website for one of the Philippines' leading independent oil companies, featuring dynamic content and service integrations.",
+      "Contributed to a corporate website with dynamic content and service integrations.",
     tags: ["WordPress", "PHP", "JavaScript"],
     role: "Fullstack",
   },
   {
-    title: "EIEV Registration Mobile | Web | Stables | Horses",
+    slug: "eiev",
+    category: "Enterprise · Web & mobile",
+    title: "EIEV Event Management System",
     description:
-      "Developed an end-to-end event management and registration system for the Emirates International Endurance Village, handling rider registrations, event scheduling, and third-party API integrations; built the platform using the MERN stack and later migrated it to PHP (Laravel), while also developing a web platform for Arabian horse listings, creating custom APIs and internal tools, building a mobile application, integrating real-time data synchronization across web, mobile, and on-site kiosks, and assisting in debugging and maintaining backend services to improve system stability and performance.",
+      "Developed event registration, horse listings, custom APIs and a mobile application for Emirates International Endurance Village, including synchronization across web, mobile and on-site kiosks.",
     tags: ["Laravel", "Node.js", "React"],
     role: "Fullstack",
     link: "https://website.eiev-app.ae/en"
   },
   {
+    slug: "decenternet",
+    category: "Marketplace · Web3",
     title: "DecenterNet / DAppStore",
     description:
       "Decentralized network platform and app marketplace built on Web3 technologies, enabling peer-to-peer interactions and decentralized application distribution.",
@@ -137,12 +151,14 @@ export const featuredProjects: Project[] = [
     role: "Fullstack",
   },
   {
+    slug: "doshmate",
+    category: "Independent product · Finance",
     title: "Doshmate",
     description:
-      "Personal finance tracking application with real-time expense categorization, analytics dashboards, and budget management. Live at doshmate.leedalmogbel.com.",
+      "A personal finance application that brings expense tracking, categorization, analytics and budget management into one place.",
     tags: ["Next.js", "Supabase", "TypeScript"],
     role: "Fullstack",
-    link: "http://doshmate.leedalmogbel.com",
+    link: "https://doshmate.leedalmogbel.com",
   },
 ];
 
